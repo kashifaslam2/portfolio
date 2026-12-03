@@ -1,0 +1,1852 @@
+page 1 (
+    name: Home
+    alias: HOME
+    title: Go Digital With Kashif
+    appearance {
+        pageTemplate: @/standard
+        templateOptions: #DEFAULT#
+    }
+    javaScript {
+        functionAndGlobalVariableDeclaration:
+            ```javascript-browser
+             function calculateAge(birthday) { // birthday is a date
+               var ageDifMs = Date.now() - birthday;
+               var ageDate = new Date(ageDifMs); // miliseconds from epoch
+               return Math.abs(ageDate.getUTCFullYear() - 1991);
+             }
+            
+            // Function to get user device information
+            function getUser(){
+                // Get user agent string
+                const userAgent = navigator.userAgent;
+            
+                // Get screen size
+                const screenWidth = window.screen.width;
+                const screenHeight = window.screen.height;
+            
+                // Check for touch capabilities
+                const hasTouchScreen = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+            
+                // Get browser name
+                function getBrowserName(userAgent) {
+                    let browser = 'unknown';
+                    if (/Firefox/.test(userAgent)) {
+                        browser = 'Firefox';
+                    } else if (/Chrome/.test(userAgent) && !/Edge/.test(userAgent)) {
+                        browser = 'Chrome';
+                    } else if (/Safari/.test(userAgent) && !/Chrome/.test(userAgent)) {
+                        browser = 'Safari';
+                    } else if (/Edge/.test(userAgent)) {
+                        browser = 'Edge';
+                    } else if (/Opera/.test(userAgent)) {
+                        browser = 'Opera';
+                    }
+                    return browser;
+                }
+            
+                const browserName = getBrowserName(userAgent);
+            
+                // Log the information
+                console.log("User  Agent: ", userAgent);
+                console.log("Screen Width: ", screenWidth);
+                console.log("Screen Height: ", screenHeight);
+                console.log("Has Touch Screen: ", hasTouchScreen);
+                console.log("Browser Name: ", browserName);
+            }
+            
+            
+            
+            
+            
+            /**
+             * function getLocation() {
+              if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(showPosition, showError);
+              } else { 
+                alert("Geolocation is not supported by this browser.");
+              }
+            }
+            
+            function showPosition(position) {
+               apex.item("PAGE_ITEM_LAT").setValue(position.coords.latitude)
+               apex.item("PAGE_ITEM_LONG").setValue(position.coords.longitude)
+                function geocode_api(){
+                var latitude = position.coords.latitude
+                var longitude = position.coords.longitude
+                var key = "API_KEY"
+              $.post('https://maps.googleapis.com/maps/api/...,   //get this line code from comment section and replace it with this line as in description it is taking it as link.
+            
+              function(data, status){
+                  var address = JSON.parse(JSON.stringify(data.results[0].formatted_address))
+                  
+                  apex.item("PAGE_ITEM_LOCATION").setValue(address)
+                  
+               // alert("Data: " + data + "\nStatus: " + status);
+              });
+            };
+                geocode_api();
+            }
+            
+            function showError(error) {
+              switch(error.code) {
+                case error.PERMISSION_DENIED:
+                  alert("User denied the request for Geolocation.")
+                  break;
+                case error.POSITION_UNAVAILABLE:
+                 alert("Location information is unavailable.geolocation app tutorial, geolocation, javascript, location")
+                  break;
+                case error.TIMEOUT:
+                  alert("The request to get user location timed out.") 
+                  break;
+                case error.UNKNOWN_ERROR:
+                 alert( "An unknown error occurred.")
+                  break;
+              }
+            }
+            
+             * 
+             */
+            ```
+    }
+    css {
+        inline:
+            ```css
+            /*--------------------------------------------------------------
+            # General
+            --------------------------------------------------------------*/
+            /*html{
+                background-image: url("#APP_FILES#abstract-digital-grid-black-background.jpg");
+            }*/
+            
+            #t_Body_title{
+                visibility: hidden;
+                display: none;
+            }
+            #t_Header{
+                visibility: hidden;
+                display: none;
+            }
+            body {
+              font-family: "Open Sans", sans-serif;
+             
+              /*color: #272829;*/
+              color: black;
+              background-image: url("#APP_FILES#vecteezy_abstract-boxes-background-modern-technology-with-square_8171873.jpg");
+            }
+            
+            a {
+              color: #149ddd;
+              text-decoration: none;
+            }
+            
+            a:hover {
+              color: #37b3ed;
+              text-decoration: none;
+            }
+            
+            h1,
+            h2,
+            h3,
+            h4,
+            h5,
+            h6 {
+              font-family: "Raleway", sans-serif;
+            }
+            .bi mobile-nav-toggle d-xl-none bi-x{
+                display: none;
+                visibility: hidden;
+            }
+            .mobile-nav-toggle d-xl-none bi-list bi-x{
+                display: none;
+                visibility: hidden;
+            }
+            /*--------------------------------------------------------------
+            # Back to top button
+            --------------------------------------------------------------*/
+            .back-to-top {
+              position: fixed;
+              visibility: hidden;
+              opacity: 0;
+              right: 15px;
+              bottom: 15px;
+              z-index: 996;
+              background: #149ddd;
+              width: 40px;
+              height: 40px;
+              border-radius: 50px;
+              transition: all 0.4s;
+            }
+            
+            .back-to-top i {
+              font-size: 28px;
+              color: #fff;
+              line-height: 0;
+            }
+            
+            .back-to-top:hover {
+              background: #2eafec;
+              color: #fff;
+            }
+            
+            .back-to-top.active {
+              visibility: visible;
+              opacity: 1;
+            }
+            
+            /*--------------------------------------------------------------
+            # Header
+            --------------------------------------------------------------*/
+            #header {
+              position: fixed;
+              top: 0;
+              left: 0;
+              bottom: 0;
+              width: 300px;
+              transition: all ease-in-out 0.5s;
+              z-index: 9997;
+              transition: all 0.5s;
+              padding: 0 15px;
+              background: #040b14;
+              overflow-y: auto;
+            }
+            
+            #header .profile img {
+              margin: 15px auto;
+              display: block;
+              width: 120px;
+              border: 8px solid #2c2f3f;
+            }
+            
+            #header .profile h1 {
+              font-size: 24px;
+              margin: 0;
+              padding: 0;
+              font-weight: 600;
+              -moz-text-align-last: center;
+              text-align-last: center;
+              font-family: "Poppins", sans-serif;
+            }
+            
+            #header .profile h1 a,
+            #header .profile h1 a:hover {
+              color: #fff;
+              text-decoration: none;
+            }
+            
+            #header .profile .social-links a {
+              font-size: 18px;
+              display: inline-block;
+              background: #212431;
+              color: #fff;
+              line-height: 1;
+              padding: 8px 0;
+              margin-right: 4px;
+              border-radius: 50%;
+              text-align: center;
+              width: 36px;
+              height: 36px;
+              transition: 0.3s;
+            }
+            
+            #header .profile .social-links a:hover {
+              background: #149ddd;
+              color: #fff;
+              text-decoration: none;
+            }
+            
+            #main {
+              margin-left: 300px;
+            }
+            
+            .container,
+            .container-fluid {
+              padding-left: 30px;
+              padding-right: 30px;
+            }
+            
+            @media (max-width: 1199px) {
+              #header {
+                left: -300px;
+              }
+            
+              #main {
+                margin-left: 0;
+              }
+            
+              .container,
+              .container-fluid {
+                padding-left: 12px;
+                padding-right: 12px;
+              }
+            }
+            
+            /*--------------------------------------------------------------
+            # Navigation Menu
+            --------------------------------------------------------------*/
+            /* Desktop Navigation */
+            .nav-menu {
+              padding: 30px 0 0 0;
+            }
+            
+            .nav-menu * {
+              margin: 0;
+              padding: 0;
+              list-style: none;
+            }
+            
+            .nav-menu>ul>li {
+              position: relative;
+              white-space: nowrap;
+            }
+            
+            .nav-menu a,
+            .nav-menu a:focus {
+              display: flex;
+              align-items: center;
+              color: #a8a9b4;
+              padding: 12px 15px;
+              margin-bottom: 8px;
+              transition: 0.3s;
+              font-size: 15px;
+            }
+            
+            .nav-menu a i,
+            .nav-menu a:focus i {
+              font-size: 24px;
+              padding-right: 8px;
+              color: #6f7180;
+            }
+            
+            .nav-menu a:hover,
+            .nav-menu .active,
+            .nav-menu .active:focus,
+            .nav-menu li:hover>a {
+              text-decoration: none;
+              color: #fff;
+            }
+            
+            .nav-menu a:hover i,
+            .nav-menu .active i,
+            .nav-menu .active:focus i,
+            .nav-menu li:hover>a i {
+              color: #149ddd;
+            }
+            
+            /* Mobile Navigation */
+            .mobile-nav-toggle {
+              position: fixed;
+              right: 15px;
+              top: 15px;
+              z-index: 9998;
+              border: 0;
+              font-size: 24px;
+              transition: all 0.4s;
+              outline: none !important;
+              background-color: #149ddd;
+              color: #fff;
+              width: 40px;
+              height: 40px;
+              display: inline-flex;
+              align-items: center;
+              justify-content: center;
+              line-height: 0;
+              border-radius: 50px;
+              cursor: pointer;
+            }
+            
+            .mobile-nav-active {
+              overflow: hidden;
+            }
+            
+            .mobile-nav-active #header {
+              left: 0;
+            }
+            
+            /*--------------------------------------------------------------
+            # Hero Section
+            --------------------------------------------------------------*/
+            #hero {
+              width: 100%; /*100%*/
+              height: 100vh;
+              background: url("#APP_FILES#hero-bg.jpg") top center;
+              background-size: cover;
+              
+            }
+            
+            #hero:before {
+              content: "";
+              background: rgba(5, 13, 24, 0.3);
+              position: absolute;
+              bottom: 0;
+              top: 0;
+              left: 0;
+              right: 0;
+              z-index: 1;
+            }
+            
+            #hero .hero-container {
+              position: relative;
+              z-index: 2;
+              min-width: 300px;
+            }
+            
+            #hero h1 {
+              margin: 0 0 10px 0;
+              font-size: 64px;
+              font-weight: 700;
+              line-height: 56px;
+              color: #fff;
+            }
+            
+            #hero p {
+              color: #fff;
+              margin-bottom: 50px;
+              font-size: 26px;
+              font-family: "Poppins", sans-serif;
+            }
+            
+            #hero p span {
+              color: #fff;
+              padding-bottom: 4px;
+              letter-spacing: 1px;
+              border-bottom: 3px solid #149ddd;
+            }
+            
+            @media (min-width: 1024px) {
+              #hero {
+                background-attachment: fixed;
+              }
+            }
+            
+            @media (max-width: 768px) {
+              #hero h1 {
+                font-size: 28px;
+                line-height: 36px;
+              }
+            
+              #hero h2 {
+                font-size: 18px;
+                line-height: 24px;
+                margin-bottom: 30px;
+              }
+            }
+            
+            /*--------------------------------------------------------------
+            # Sections General
+            --------------------------------------------------------------*/
+            section {
+              padding: 60px 0;
+              overflow: hidden;
+            }
+            
+            .section-bg {
+              background: #f5f8fd;
+            }
+            
+            .section-title {
+              padding-bottom: 30px;
+            }
+            
+            .section-title h2 {
+              font-size: 32px;
+              font-weight: bold;
+              margin-bottom: 20px;
+              padding-bottom: 20px;
+              position: relative;
+              color: #173b6c;
+            }
+            
+            .section-title h2::after {
+              content: "";
+              position: absolute;
+              display: block;
+              width: 50px;
+              height: 3px;
+              background: #149ddd;
+              bottom: 0;
+              left: 0;
+            }
+            
+            .section-title p {
+              margin-bottom: 0;
+            }
+            
+            /*--------------------------------------------------------------
+            # About
+            --------------------------------------------------------------*/
+            .about .content h3 {
+              font-weight: 700;
+              font-size: 26px;
+              color: #173b6c;
+            }
+            
+            .about .content ul {
+              list-style: none;
+              padding: 0;
+            }
+            
+            .about .content ul li {
+              margin-bottom: 20px;
+              display: flex;
+              align-items: center;
+            }
+            
+            .about .content ul strong {
+              margin-right: 10px;
+            }
+            
+            .about .content ul i {
+              font-size: 16px;
+              margin-right: 5px;
+              color: #149ddd;
+              line-height: 0;
+            }
+            
+            .about .content p:last-child {
+              margin-bottom: 0;
+            }
+            
+            /*--------------------------------------------------------------
+            # Facts
+            --------------------------------------------------------------*/
+            .facts {
+              padding-bottom: 30px;
+            }
+            
+            .facts .count-box {
+              padding: 30px;
+              width: 100%;
+            }
+            
+            .facts .count-box i {
+              display: block;
+              font-size: 44px;
+              color: #149ddd;
+              float: left;
+              line-height: 0;
+            }
+            
+            .facts .count-box span {
+              font-size: 48px;
+              line-height: 40px;
+              display: block;
+              font-weight: 700;
+              color: #050d18;
+              margin-left: 60px;
+            }
+            
+            .facts .count-box p {
+              padding: 15px 0 0 0;
+              margin: 0 0 0 60px;
+              font-family: "Raleway", sans-serif;
+              font-size: 14px;
+              color: #122f57;
+            }
+            
+            .facts .count-box a {
+              font-weight: 600;
+              display: block;
+              margin-top: 20px;
+              color: #122f57;
+              font-size: 15px;
+              font-family: "Poppins", sans-serif;
+              transition: ease-in-out 0.3s;
+            }
+            
+            .facts .count-box a:hover {
+              color: #1f5297;
+            }
+            
+            /*--------------------------------------------------------------
+            # Akills
+            --------------------------------------------------------------*/
+            .skills .progress {
+              height: 60px;
+              display: block;
+              background: none;
+              border-radius: 0;
+            }
+            
+            .skills .progress .skill {
+              padding: 0;
+              margin: 0 0 6px 0;
+              text-transform: uppercase;
+              display: block;
+              font-weight: 600;
+              font-family: "Poppins", sans-serif;
+              /*color: #050d18;*/
+            }
+            
+            .skills .progress .skill .val {
+              float: right;
+              font-style: normal;
+            }
+            
+            .skills .progress-bar-wrap {
+              background: #dce8f8;
+              height: 10px;
+            }
+            
+            .skills .progress-bar {
+              width: 1px;
+              height: 10px;
+              transition: 0.9s;
+              background-color: #149ddd;
+            }
+            
+            /*--------------------------------------------------------------
+            # Resume
+            --------------------------------------------------------------*/
+            .resume .resume-title {
+              font-size: 26px;
+              font-weight: 700;
+              margin-top: 20px;
+              margin-bottom: 20px;
+              color: #050d18;
+            }
+            
+            .resume .resume-item {
+              padding: 0 0 20px 20px;
+              margin-top: -2px;
+              border-left: 2px solid #1f5297;
+              position: relative;
+            }
+            
+            .resume .resume-item h4 {
+              line-height: 18px;
+              font-size: 18px;
+              font-weight: 600;
+              text-transform: uppercase;
+              font-family: "Poppins", sans-serif;
+              color: #050d18;
+              margin-bottom: 10px;
+            }
+            
+            .resume .resume-item h5 {
+              font-size: 16px;
+              background: #e4edf9;
+              padding: 5px 15px;
+              display: inline-block;
+              font-weight: 600;
+              margin-bottom: 10px;
+            }
+            
+            .resume .resume-item ul {
+              padding-left: 20px;
+            }
+            
+            .resume .resume-item ul li {
+              padding-bottom: 10px;
+            }
+            
+            .resume .resume-item:last-child {
+              padding-bottom: 0;
+            }
+            
+            .resume .resume-item::before {
+              content: "";
+              position: absolute;
+              width: 16px;
+              height: 16px;
+              border-radius: 50px;
+              left: -9px;
+              top: 0;
+              background: #fff;
+              border: 2px solid #1f5297;
+            }
+            
+            /*--------------------------------------------------------------
+            # Portfolio
+            --------------------------------------------------------------*/
+            .portfolio .portfolio-item {
+              margin-bottom: 30px;
+            }
+            
+            .portfolio #portfolio-flters {
+              padding: 0;
+              margin: 0 auto 35px auto;
+              list-style: none;
+              text-align: center;
+              background: #fff;
+              border-radius: 50px;
+              padding: 2px 15px;
+            }
+            
+            .portfolio #portfolio-flters li {
+              cursor: pointer;
+              display: inline-block;
+              padding: 10px 15px 8px 15px;
+              font-size: 14px;
+              font-weight: 600;
+              line-height: 1;
+              text-transform: uppercase;
+              color: #272829;
+              margin-bottom: 5px;
+              transition: all 0.3s ease-in-out;
+            }
+            
+            .portfolio #portfolio-flters li:hover,
+            .portfolio #portfolio-flters li.filter-active {
+              color: #149ddd;
+            }
+            
+            .portfolio #portfolio-flters li:last-child {
+              margin-right: 0;
+            }
+            
+            .portfolio .portfolio-wrap {
+              transition: 0.3s;
+              position: relative;
+              overflow: hidden;
+              z-index: 1;
+            }
+            
+            .portfolio .portfolio-wrap::before {
+              content: "";
+              background: rgba(255, 255, 255, 0.5);
+              position: absolute;
+              left: 0;
+              right: 0;
+              top: 0;
+              bottom: 0;
+              transition: all ease-in-out 0.3s;
+              z-index: 2;
+              opacity: 0;
+            }
+            
+            .portfolio .portfolio-wrap .portfolio-links {
+              opacity: 1;
+              left: 0;
+              right: 0;
+              bottom: -60px;
+              z-index: 3;
+              position: absolute;
+              transition: all ease-in-out 0.3s;
+              display: flex;
+              justify-content: center;
+            }
+            
+            .portfolio .portfolio-wrap .portfolio-links a {
+              color: #fff;
+              font-size: 28px;
+              text-align: center;
+              background: rgba(20, 157, 221, 0.75);
+              transition: 0.3s;
+              width: 50%;
+            }
+            
+            .portfolio .portfolio-wrap .portfolio-links a:hover {
+              background: rgba(20, 157, 221, 0.95);
+            }
+            
+            .portfolio .portfolio-wrap .portfolio-links a+a {
+              border-left: 1px solid #37b3ed;
+            }
+            
+            .portfolio .portfolio-wrap:hover::before {
+              top: 0;
+              left: 0;
+              right: 0;
+              bottom: 0;
+              opacity: 1;
+            }
+            
+            .portfolio .portfolio-wrap:hover .portfolio-links {
+              opacity: 1;
+              bottom: 0;
+            }
+            
+            /*--------------------------------------------------------------
+            # Portfolio Details
+            --------------------------------------------------------------*/
+            .portfolio-details {
+              padding-top: 40px;
+            }
+            
+            .portfolio-details .portfolio-details-slider img {
+              width: 100%;
+            }
+            
+            .portfolio-details .portfolio-details-slider .swiper-pagination {
+              margin-top: 20px;
+              position: relative;
+            }
+            
+            .portfolio-details .portfolio-details-slider .swiper-pagination .swiper-pagination-bullet {
+              width: 12px;
+              height: 12px;
+              background-color: #fff;
+              opacity: 1;
+              border: 1px solid #149ddd;
+            }
+            
+            .portfolio-details .portfolio-details-slider .swiper-pagination .swiper-pagination-bullet-active {
+              background-color: #149ddd;
+            }
+            
+            .portfolio-details .portfolio-info {
+              padding: 30px;
+              box-shadow: 0px 0 30px rgba(5, 13, 24, 0.08);
+            }
+            
+            .portfolio-details .portfolio-info h3 {
+              font-size: 22px;
+              font-weight: 700;
+              margin-bottom: 20px;
+              padding-bottom: 20px;
+              border-bottom: 1px solid #eee;
+            }
+            
+            .portfolio-details .portfolio-info ul {
+              list-style: none;
+              padding: 0;
+              font-size: 15px;
+            }
+            
+            .portfolio-details .portfolio-info ul li+li {
+              margin-top: 10px;
+            }
+            
+            .portfolio-details .portfolio-description {
+              padding-top: 30px;
+            }
+            
+            .portfolio-details .portfolio-description h2 {
+              font-size: 26px;
+              font-weight: 700;
+              margin-bottom: 20px;
+            }
+            
+            .portfolio-details .portfolio-description p {
+              padding: 0;
+            }
+            
+            /*--------------------------------------------------------------
+            # Services
+            --------------------------------------------------------------*/
+            .services .icon-box {
+              margin-bottom: 20px;
+            }
+            
+            .services .icon {
+              float: left;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              width: 54px;
+              height: 54px;
+              background: #149ddd;
+              border-radius: 50%;
+              transition: 0.5s;
+              border: 1px solid #149ddd;
+            }
+            
+            .services .icon i {
+              color: #fff;
+              font-size: 24px;
+              line-height: 0;
+            }
+            
+            .services .icon-box:hover .icon {
+              background: #fff;
+            }
+            
+            .services .icon-box:hover .icon i {
+              color: #149ddd;
+            }
+            
+            .services .title {
+              margin-left: 80px;
+              font-weight: 700;
+              margin-bottom: 15px;
+              font-size: 18px;
+            }
+            
+            .services .title a {
+              color: #343a40;
+            }
+            
+            .services .title a:hover {
+              color: #149ddd;
+            }
+            
+            .services .description {
+              margin-left: 80px;
+              line-height: 24px;
+              font-size: 14px;
+            }
+            
+            /*--------------------------------------------------------------
+            # Testimonials
+            --------------------------------------------------------------*/
+            .testimonials .testimonials-carousel,
+            .testimonials .testimonials-slider {
+              overflow: hidden;
+            }
+            
+            .testimonials .testimonial-item {
+              box-sizing: content-box;
+              text-align: center;
+              min-height: 320px;
+            }
+            
+            .testimonials .testimonial-item .testimonial-img {
+              width: 90px;
+              border-radius: 50%;
+              margin: 0 auto;
+            }
+            
+            .testimonials .testimonial-item h3 {
+              font-size: 18px;
+              font-weight: bold;
+              margin: 10px 0 5px 0;
+              color: #111;
+            }
+            
+            .testimonials .testimonial-item h4 {
+              font-size: 14px;
+              color: #999;
+              margin: 0;
+            }
+            
+            .testimonials .testimonial-item .quote-icon-left,
+            .testimonials .testimonial-item .quote-icon-right {
+              color: #c3e8fa;
+              font-size: 26px;
+            }
+            
+            .testimonials .testimonial-item .quote-icon-left {
+              display: inline-block;
+              left: -5px;
+              position: relative;
+            }
+            
+            .testimonials .testimonial-item .quote-icon-right {
+              display: inline-block;
+              right: -5px;
+              position: relative;
+              top: 10px;
+            }
+            
+            .testimonials .testimonial-item p {
+              font-style: italic;
+              margin: 0 15px 15px 15px;
+              padding: 20px;
+              background: #fff;
+              position: relative;
+              margin-bottom: 35px;
+              border-radius: 6px;
+              box-shadow: 0px 2px 15px rgba(0, 0, 0, 0.1);
+            }
+            
+            .testimonials .testimonial-item p::after {
+              content: "";
+              width: 0;
+              height: 0;
+              border-top: 20px solid #fff;
+              border-right: 20px solid transparent;
+              border-left: 20px solid transparent;
+              position: absolute;
+              bottom: -20px;
+              left: calc(50% - 20px);
+            }
+            
+            .testimonials .swiper-pagination {
+              margin-top: 20px;
+              position: relative;
+            }
+            
+            .testimonials .swiper-pagination .swiper-pagination-bullet {
+              width: 12px;
+              height: 12px;
+              background-color: #fff;
+              opacity: 1;
+              border: 1px solid #149ddd;
+            }
+            
+            .testimonials .swiper-pagination .swiper-pagination-bullet-active {
+              background-color: #149ddd;
+            }
+            
+            /*--------------------------------------------------------------
+            # Contact
+            --------------------------------------------------------------*/
+            .contact {
+              padding-bottom: 130px;
+            }
+            
+            .contact .info {
+              padding: 30px;
+              background: #fff;
+              width: 100%;
+              box-shadow: 0 0 24px 0 rgba(0, 0, 0, 0.12);
+            }
+            
+            .contact .info i {
+              font-size: 20px;
+              color: #149ddd;
+              float: left;
+              width: 44px;
+              height: 44px;
+              background: #dff3fc;
+              display: flex;
+              justify-content: center;
+              align-items: center;
+              border-radius: 50px;
+              transition: all 0.3s ease-in-out;
+            }
+            
+            .contact .info h4 {
+              padding: 0 0 0 60px;
+              font-size: 22px;
+              font-weight: 600;
+              margin-bottom: 5px;
+              color: #050d18;
+            }
+            
+            .contact .info p {
+              padding: 0 0 10px 60px;
+              margin-bottom: 20px;
+              font-size: 14px;
+              color: #173b6c;
+            }
+            
+            .contact .info .email p {
+              padding-top: 5px;
+            }
+            
+            .contact .info .social-links {
+              padding-left: 60px;
+            }
+            
+            .contact .info .social-links a {
+              font-size: 18px;
+              display: inline-block;
+              background: #333;
+              color: #fff;
+              line-height: 1;
+              padding: 8px 0;
+              border-radius: 50%;
+              text-align: center;
+              width: 36px;
+              height: 36px;
+              transition: 0.3s;
+              margin-right: 10px;
+            }
+            
+            .contact .info .social-links a:hover {
+              background: #149ddd;
+              color: #fff;
+            }
+            
+            .contact .info .email:hover i,
+            .contact .info .address:hover i,
+            .contact .info .phone:hover i {
+              background: #149ddd;
+              color: #fff;
+            }
+            
+            .contact .php-email-form {
+              width: 100%;
+              padding: 30px;
+              background: #fff;
+              box-shadow: 0 0 24px 0 rgba(0, 0, 0, 0.12);
+            }
+            
+            .contact .php-email-form .form-group {
+              padding-bottom: 8px;
+            }
+            
+            .contact .php-email-form .validate {
+              display: none;
+              color: red;
+              margin: 0 0 15px 0;
+              font-weight: 400;
+              font-size: 13px;
+            }
+            
+            .contact .php-email-form .error-message {
+              display: none;
+              color: #fff;
+              background: #ed3c0d;
+              text-align: left;
+              padding: 15px;
+              font-weight: 600;
+            }
+            
+            .contact .php-email-form .error-message br+br {
+              margin-top: 25px;
+            }
+            
+            .contact .php-email-form .sent-message {
+              display: none;
+              color: #fff;
+              background: #18d26e;
+              text-align: center;
+              padding: 15px;
+              font-weight: 600;
+            }
+            
+            .contact .php-email-form .loading {
+              display: none;
+              background: #fff;
+              text-align: center;
+              padding: 15px;
+            }
+            
+            .contact .php-email-form .loading:before {
+              content: "";
+              display: inline-block;
+              border-radius: 50%;
+              width: 24px;
+              height: 24px;
+              margin: 0 10px -6px 0;
+              border: 3px solid #18d26e;
+              border-top-color: #eee;
+              animation: animate-loading 1s linear infinite;
+            }
+            
+            .contact .php-email-form .form-group {
+              margin-bottom: 15px;
+            }
+            
+            .contact .php-email-form label {
+              padding-bottom: 8px;
+            }
+            
+            .contact .php-email-form input,
+            .contact .php-email-form textarea {
+              border-radius: 0;
+              box-shadow: none;
+              font-size: 14px;
+            }
+            
+            .contact .php-email-form input {
+              height: 44px;
+            }
+            
+            .contact .php-email-form textarea {
+              padding: 10px 15px;
+            }
+            
+            .contact .php-email-form button[type=submit] {
+              background: #149ddd;
+              border: 0;
+              padding: 10px 24px;
+              color: #fff;
+              transition: 0.4s;
+              border-radius: 4px;
+            }
+            
+            .contact .php-email-form button[type=submit]:hover {
+              background: #37b3ed;
+            }
+            
+            @keyframes animate-loading {
+              0% {
+                transform: rotate(0deg);
+              }
+            
+              100% {
+                transform: rotate(360deg);
+              }
+            }
+            
+            /*--------------------------------------------------------------
+            # Breadcrumbs
+            --------------------------------------------------------------*/
+            .breadcrumbs {
+              padding: 20px 0;
+              background: #f9f9f9;
+            }
+            
+            .breadcrumbs h2 {
+              font-size: 26px;
+              font-weight: 300;
+            }
+            
+            .breadcrumbs ol {
+              display: flex;
+              flex-wrap: wrap;
+              list-style: none;
+              padding: 0;
+              margin: 0;
+              font-size: 15px;
+            }
+            
+            .breadcrumbs ol li+li {
+              padding-left: 10px;
+            }
+            
+            .breadcrumbs ol li+li::before {
+              display: inline-block;
+              padding-right: 10px;
+              color: #0e2442;
+              content: "/";
+            }
+            
+            @media (max-width: 768px) {
+              .breadcrumbs .d-flex {
+                display: block !important;
+              }
+            
+              .breadcrumbs ol {
+                display: block;
+              }
+            
+              .breadcrumbs ol li {
+                display: inline-block;
+              }
+            }
+            
+            /*--------------------------------------------------------------
+            # Footer
+            --------------------------------------------------------------*/
+            #footer {
+              padding: 15px;
+              color: #f4f6fd;
+              font-size: 14px;
+              position: fixed;
+              left: 0;
+              bottom: 0;
+              width: 300px;
+              z-index: 9999;
+              background: #040b14;
+            }
+            
+            #footer .copyright {
+              text-align: center;
+            }
+            
+            #footer .credits {
+              padding-top: 5px;
+              text-align: center;
+              font-size: 13px;
+              color: #eaebf0;
+            }
+            
+            @media (max-width: 1199px) {
+              #footer {
+                position: static;
+                width: auto;
+                padding-right: 20px 15px;
+              }
+            }
+            ```
+    }
+
+    region portfolio (
+        name: Portfolio
+        type: staticContent
+        source {
+            htmlCode:
+                ```html
+                <!DOCTYPE html>
+                <html lang="en">
+                
+                <head>
+                  <meta charset="utf-8">
+                  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+                
+                  <title>Kashif Raza Portfolio Index</title>
+                  <meta content="" name="description">
+                  <meta content="" name="keywords">
+                
+                  <!-- Favicons -->
+                  <link href="assets/img/favicon.png" rel="icon">
+                  <link href="assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+                  <link href="#APP_FILES#bootstrap-icons.woff" rel="icon">
+                  <!-- Google Fonts -->
+                  <link href="https://fonts.googleapis.com/css?family=Open+Sans:300,300i,400,400i,600,600i,700,700i|Raleway:300,300i,400,400i,500,500i,600,600i,700,700i|Poppins:300,300i,400,400i,500,500i,600,600i,700,700i" rel="stylesheet">
+                <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" integrity="sha512-z3gLpd7yknf1YoNbCzqRKc4qyor8gaKU1qmn+CShxbuBusANI9QpRohGBreCFkKxLhei6S9CQXFEbbKuqLg0DA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+                  <!-- Vendor CSS Files -->
+                  <link href="#APP_FILES#aos.css" rel="stylesheet">
+                  <link href="#APP_FILES#bootstrap.min.css" rel="stylesheet">
+                  <link href="#APP_FILES#bootstrap-icons.css" rel="stylesheet">
+                  <link href="#APP_FILES#boxicons.min.css" rel="stylesheet">
+                  <link href="#APP_FILES#glightbox.min.css" rel="stylesheet">
+                  <link href="#APP_FILES#swiper-bundle.min.css" rel="stylesheet">
+                
+                
+                  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+                
+                  
+                </head>
+                
+                <body>
+                
+                  <!-- ======= Mobile nav toggle button ======= -->
+                  
+                <!---<i class=" mobile-nav-toggle d-xl-none"><i class="fa fa-bars" aria-hidden="true"></i></i>
+                <i class=" mobile-nav-toggle d-xl-none"><i class="fa fa-bars" aria-hidden="true"></i></i>-->
+                  <i class="bi bi-list mobile-nav-toggle d-xl-none"></i>
+                  <!-- ======= Header ======= -->
+                  <header id="header">
+                    <div class="d-flex flex-column">
+                
+                      <div class="profile">
+                        <img src="#APP_FILES#profile-img.jpg" alt="" class="img-fluid rounded-circle">
+                        <h1 class="text-light"><a href="f?p=&APP_ID.:1:&APP_SESSION.::&DEBUG.:::">Kashif Raza</a></h1>
+                        <div class="social-links mt-3 text-center">
+                          <!--<a href="https://twitter.com/KashifAslam143" class="twitter" target="_blank"><i class="bx bxl-twitter"></i></iconify-icon></a>--->
+                          <a href="https://twitter.com/KashifAslam143" class="twitter" target="_blank"><i class="fa-brands fa-x-twitter"></i></iconify-icon></a>
+                          
+                          <a href="https://www.facebook.com/KashifAslam143/" class="facebook" target="_blank"><i class="bx bxl-facebook"></i></a>
+                          <a href="https://www.instagram.com/kashifaslammalik_official/" class="instagram" target="_blank"><i class="bx bxl-instagram"></i></a>
+                          <!--<a href="#" class="google-plus"><i class="bx bxl-skype"></i></a>-->
+                          <a href="https://www.linkedin.com/in/kashif-aslam-b059a0195/" class="linkedin" target="_blank"><i class="bx bxl-linkedin"></i></a>
+                           <a href="https://api.whatsapp.com/send?phone=923007844421" class="whatsapp" target="_blank"><i class="bi bi-whatsapp"></i></a>
+                           <a href="https://iftechpk.netlify.app/" class="whatsapp" target="_blank"><i class="bi bi-globe"></i></a>
+                        </div>
+                      </div>
+                
+                      <nav id="navbar" class="nav-menu navbar">
+                        <ul>
+                          <li><a href="#hero" class="nav-link scrollto active"><i class="bx bx-home"></i> <span>Home</span></a></li>
+                          <li><a href="#about" class="nav-link scrollto"><i class="bx bx-user"></i> <span>About</span></a></li>
+                          <li><a href="#resume" class="nav-link scrollto"><i class="bx bx-file-blank"></i> <span>Resume</span></a></li>
+                         <li><a href="#portfolio" class="nav-link scrollto"><i class="bx bx-book-content"></i> <span>Credentials</span></a></li>
+                         <!--<li><a href="#services" class="nav-link scrollto"><i class="bx bx-server"></i> <span>Services</span></a></li>--->
+                          <li><a href="#contact" class="nav-link scrollto"><i class="bx bx-envelope"></i> <span>Contact</span></a></li>
+                        </ul>
+                      </nav><!-- .nav-menu -->
+                    </div>
+                  </header><!-- End Header -->
+                
+                  <!-- ======= Hero Section ======= -->
+                  <section id="hero" class="d-flex flex-column justify-content-center align-items-left">
+                    <div class="hero-container" data-aos="fade-in">
+                      <h1>Kashif Raza</h1>
+                      <p>I'm <span class="typed" data-typed-items="Certified Oracle Developer Professional, Full Stack Software Engineer, Data Scientist "></span></p>
+                    </div>
+                  </section><!-- End Hero -->
+                
+                  <main id="main">
+                
+                    <!-- ======= About Section ======= -->
+                    <section id="about" class="about">
+                      <div class="container">
+                
+                        <div class="section-title">
+                          <h2>About</h2>
+                          <p>Full stack oracle products developer proficient in both front and back end coding. Responsible to design user interfaces/interactions for web applications, developing servers, and databases for web applications and develop progressive web applications(PWA) for both mobile/desktop platforms.</p>
+                        </div>
+                
+                        <div class="row">
+                          <div class="col-lg-4" data-aos="fade-right">
+                            <img src="#APP_FILES#profile-img.jpg" class="img-fluid" alt="">
+                          </div>
+                          <div class="col-lg-8 pt-4 pt-lg-0 content" data-aos="fade-left">
+                            <h3>Full Stack Oracle Applications/Databases &amp; Web Developer.</h3>
+                            <p class="fst-italic">
+                              <strong><h6>About Me.</h6></strong>
+                            </p>
+                            <div class="row">
+                              <div class="col-lg-6">
+                                <ul>
+                                  <li><!--<i class="bi bi-chevron-right"></i><i class="fa fa-hand-o-right" aria-hidden="true"></i> <strong>Birthday:</strong> <span>12 Oct 1991</span></li>-->
+                                  <li><!--<i class="bi bi-chevron-right"></i>--><i class="fa fa-hand-o-right" aria-hidden="true"></i> <strong>Website:</strong> <span>https://iftechpk.netlify.app/</span></li>
+                                  <li><!--<i class="bi bi-chevron-right"></i>--><i class="fa fa-hand-o-right" aria-hidden="true"></i> <strong>Phone:</strong> <span>+92 300 7844421</span></li>
+                                  <li><!--<i class="bi bi-chevron-right"></i>--><i class="fa fa-hand-o-right" aria-hidden="true"></i> <strong>City:</strong> <span>Faisalabad , Pakistan</span></li>
+                                </ul>
+                              </div>
+                              <div class="col-lg-6">
+                                <ul>
+                                  <li><!--<i class="bi bi-chevron-right"></i><i class="fa fa-hand-o-right" aria-hidden="true"></i> <strong>Age:</strong> <span>33</span></li>-->
+                                  <li><!--<i class="bi bi-chevron-right"></i>--><i class="fa fa-hand-o-right" aria-hidden="true"></i> <strong>Degree:</strong> <span>BS/CS</span></li>
+                                  <li><!--<i class="bi bi-chevron-right"></i>--><i class="fa fa-hand-o-right" aria-hidden="true"></i> <strong>Email:</strong> <span>kashifmalik.fsd@gmail.com</span></li>
+                                  <li><!--<i class="bi bi-chevron-right"></i>--><i class="fa fa-hand-o-right" aria-hidden="true"></i> <strong>Freelance:</strong> <span>Available</span></li>
+                                </ul>
+                              </div>
+                            </div>
+                            <p>
+                              I would introduce myself in seven words. Passionate coder, responsible team player, best colleague ever. That pretty much sums it up, though at least the last one my former colleagues have to confirm. I tried to do a good job in all roles I have in life, and I enjoyed the process immensely. Do you want me to talk about my coding skills and experience now, or will we discuss it later in the interview?
+                            </p>
+                          </div>
+                        </div>
+                
+                      </div>
+                    </section><!-- End About Section -->
+                
+                    <!-- ======= Facts Section ======= -->
+                    <section id="facts" class="facts">
+                      <div class="container">
+                
+                        <div class="section-title">
+                          <h2>How I Deliver</h2>
+                          <p>I deliver my talent in a way that works for your immediate project goals and your business. I'm flexible and creative, bringing you the right technical talent via the best delivery model for your objectives. In every case, I work closely with clients to determine the best fit.</p>
+                        
+                        </div>
+                
+                        <div class="row no-gutters">
+                            <div class="section-title">
+                         <h2>Please have a look to know about my performance</h2>
+                            </div>
+                          <div class="col-lg-3 col-md-6 d-md-flex align-items-md-stretch" data-aos="fade-up">
+                            <div class="count-box">
+                              <!--<i class="bi bi-emoji-smile">Smile</i>-->
+                              <i class="fa fa-smile-o" aria-hidden="true"></i>
+                              <span data-purecounter-start="0" data-purecounter-end="68" data-purecounter-duration="1" class="purecounter"></span>
+                              <p><strong>Happy Clients</strong> Value added customers</p>
+                            </div>
+                          </div>
+                
+                          <div class="col-lg-3 col-md-6 d-md-flex align-items-md-stretch" data-aos="fade-up" data-aos-delay="100">
+                            <div class="count-box">
+                                <i class="fa fa-book" aria-hidden="true"></i>
+                              <!--<i class="bi bi-journal-richtext"></i>-->
+                              <span data-purecounter-start="0" data-purecounter-end="25" data-purecounter-duration="1" class="purecounter"></span>
+                              <p><strong>Projects</strong> Successfully delivered </p>
+                            </div>
+                          </div>
+                
+                          <div class="col-lg-3 col-md-6 d-md-flex align-items-md-stretch" data-aos="fade-up" data-aos-delay="200">
+                            <div class="count-box">
+                              <!--<i class="bi bi-headset"></i>--->
+                              <i class="fa fa-phone" aria-hidden="true"></i>
+                              <span data-purecounter-start="0" data-purecounter-end="823" data-purecounter-duration="1" class="purecounter"></span>
+                              <p><strong>Hours Of Support</strong> Instant response and services</p>
+                            </div>
+                          </div>
+                
+                          <div class="col-lg-3 col-md-6 d-md-flex align-items-md-stretch" data-aos="fade-up" data-aos-delay="300">
+                            <div class="count-box">
+                              <!--<i class="bi bi-people"></i>-->
+                              <i class="fa fa-users" aria-hidden="true"></i>
+                              <span data-purecounter-start="0" data-purecounter-end="37" data-purecounter-duration="1" class="purecounter"></span>
+                              <p><strong>Clients Feedback</strong> Feedback and cheers received</p>
+                            </div>
+                          </div>
+                
+                        </div>
+                
+                      </div>
+                    </section><!-- End Facts Section -->
+                
+                    <!-- ======= Skills Section  ======= -->
+                    <section id="skills" class="skills section-bg">
+                      <div class="container">
+                
+                        <div class="section-title">
+                          <h2>Skills</h2>
+                          <p>I'm a skilled software engineer/developer having strong domain knowledge and fluent in coding with multiple laguages, aware of object oriented programming concepts and have ability to deliver my best services as per customer's requirements.</p>
+                        </div>
+                
+                        <div class="row skills-content">
+                
+                          <div class="col-lg-6" data-aos="fade-up">
+                
+                        <div class="progress">
+                              <span class="skill">SQL <i class="val">100%</i></span>
+                              <div class="progress-bar-wrap">
+                                <div class="progress-bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
+                              </div>
+                            </div>
+                        <div class="progress">
+                              <span class="skill">Oracle Application Express(APEX)<i class="val">90%</i></span>
+                              <div class="progress-bar-wrap">
+                                <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+                              </div>
+                            </div>
+                            
+                            <div class="progress">
+                              <span class="skill">HTML <i class="val">100%</i></span>
+                              <div class="progress-bar-wrap">
+                                <div class="progress-bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
+                              </div>
+                            </div>
+                
+                            <div class="progress">
+                              <span class="skill">JavaScript/JQUERY/AJAX/MEARN<i class="val">75%</i></span>
+                              <div class="progress-bar-wrap">
+                                <div class="progress-bar" role="progressbar" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
+                              </div>
+                            </div>
+                
+                 <div class="progress">
+                              <span class="skill">CRYSTAL REPORTS <i class="val">60%</i></span>
+                              <div class="progress-bar-wrap">
+                                <div class="progress-bar" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"></div>
+                              </div>
+                            </div>
+                
+                <div class="progress">
+                              <span class="skill">ORACLE FORMS <i class="val">80%</i></span>
+                              <div class="progress-bar-wrap">
+                                <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
+                              </div>
+                            </div>
+                
+                          </div>
+                
+                          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+                
+                          <div class="progress">
+                              <span class="skill">PLSQL <i class="val">100%</i></span>
+                              <div class="progress-bar-wrap">
+                                <div class="progress-bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"></div>
+                              </div>
+                            </div>
+                
+                            <div class="progress">
+                              <span class="skill">PYTHON <i class="val">65%</i></span>
+                              <div class="progress-bar-wrap">
+                                <div class="progress-bar" role="progressbar" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100"></div>
+                              </div>
+                            </div>
+                
+                            <div class="progress">
+                              <span class="skill">CSS/BOOTSTRAP <i class="val">90%</i></span>
+                              <div class="progress-bar-wrap">
+                                <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+                              </div>
+                            </div>
+                
+                            <div class="progress">
+                              <span class="skill">PHP-Laravel/WordPress <i class="val">90%</i></span>
+                              <div class="progress-bar-wrap">
+                                <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+                              </div>
+                            </div>
+                
+                            <div class="progress">
+                              <span class="skill">JASPER REPORTS <i class="val">60%</i></span>
+                              <div class="progress-bar-wrap">
+                                <div class="progress-bar" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"></div>
+                              </div>
+                            </div>
+                
+                <div class="progress">
+                              <span class="skill">ORACLE REPORTS <i class="val">90%</i></span>
+                              <div class="progress-bar-wrap">
+                                <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+                              </div>
+                            </div>
+                          </div>
+                
+                        </div>
+                
+                      </div>
+                    </section><!-- End Skills Section -->
+                
+                    <!-- ======= Resume Section ======= -->
+                    <section id="resume" class="resume">
+                      <div class="container">
+                
+                        <div class="section-title">
+                          <h2>Resume</h2>
+                          <p>As an software engineer i offered  my services as best as i could do, here is my job history and key features.</p>
+                        </div>
+                
+                        <div class="row">
+                          <div class="col-lg-6" data-aos="fade-up">
+                            <h3 class="resume-title">Sumary</h3>
+                            <div class="resume-item pb-0">
+                              <h4>Kashif Raza</h4>
+                              <p><em>I'm innovative and deadline-driven <ctrong>Software Developer</strong> with 3 years plus of experience with designing and developing user-centered Web/Desktop applications from initial concept to final, polished deliverable. Currently im serving at kamal textile mills as an Assistant Manager (Management Information Systems).</em></p>
+                              <ul>
+                                <li>3.5 KM, Jaranwala Road, Khurriawala Faisalabad</li>
+                                <li>(041) 2424031</li>
+                                <li>info@kamaltextile.com</li>
+                                <li>Kashif.it@kamaltextile.com</li>
+                              </ul>
+                            </div>
+                
+                            <h3 class="resume-title">Education</h3>
+                            <div class="resume-item">
+                              <h4>Oracle Application Developer Professional 1Z0-770 </h4>
+                              <h5>JUN-2023</h5>
+                              <p><em>Austin, Texas, United States</em></p>
+                              <p>An Oracle APEX Cloud Developer Professional has demonstrated the hands-on experience and knowledge required to design, develop, and deploy Oracle APEX applications. Certified Oracle APEX Cloud Developer professionals are capable of building modern, secure, scalable enterprise apps with world-class features that can be deployed anywhere – whether in the cloud or on-premises. </p>
+                            </div>
+                            <div class="resume-item">
+                              <h4>Bachelor of Computer Science BS/CS</h4>
+                              <h5>2014 - 2018</h5>
+                              <p><em>Virtual University of Pakistan. M.A Jinnah Campus, Defence Road, Off Raiwind Road, Lahore</em></p>
+                              <p>The prime focus of the program was to equip the students in the field of Computer Science. I grasped the in-built technicalities and complexities of computer and its related contemporary issues during my degree path and secured 3.37/4.0 CGPA.</p>
+                            </div>
+                          </div>
+                          <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
+                            <h3 class="resume-title">Professional Experience</h3>
+                            <div class="resume-item">
+                              <h4>Deputy Manager IT (MIS)</h4>
+                              <h5>DEC-2022 - Present</h5>
+                              <p><em>Kamal Textile Mills - 3.5 KM, Jaranwala Road, Khurriawala Faisalabad</em></p>
+                              <ul>
+                                <li>I Lead to design, development, and implementation of the erp system, web/desktop applications, layout, and production communication materials.</li>
+                                <li>I Delegates tasks to the 8 members of the development team and provides counsel on all aspects of the project. </li>
+                                <li>I Supervise the assessment of all application express codes in order to ensure quality and accuracy of the application & It's logic</li>
+                                <li>I Oversee the efficient use of production project budgets & delivery time frame</li>
+                              </ul>
+                            </div>
+                            <div class="resume-item">
+                              <h4>Oracle Application Developer</h4>
+                              <h5>2019 - 2022</h5>
+                              <p><em>Chenab Engineering Works & Foundries - Main Jhumra Rd, Nishatabad, Faisalabad</em></p>
+                              <ul>
+                                <li>I Developed numerous quality assurance, production & rejection analysis programs (Jet Charts, Tabular, Graphic, Data Presentations, And Illustrations).</li>
+                                <li>I Managed up to 5 projects or tasks at a given time while under pressure.</li>
+                                <li>Recommended and consulted with end user on the most appropriate program design.</li>
+                                <li>Created more than 4 design presentations and proposals a month for quality and production managers.</li>
+                              </ul>
+                            </div>
+                          </div>
+                        </div>
+                
+                      </div>
+                    </section><!-- End Resume Section -->
+                     
+                
+                    <section id="portfolio" ><!--Start Certification section-->
+                    
+                <div class="container">
+                    <div class="section-title">
+                          <h2>Credentials</h2>
+                          <p>Have a look to my tech credentials.</p>
+                        </div>
+                    <!-- Carousel -->
+                <div id="demo" class="carousel slide" data-bs-ride="carousel">
+                
+                  <!-- Indicators/dots -->
+                  <div class="carousel-indicators">
+                    <button type="button" data-bs-target="#demo" data-bs-slide-to="0" class="active"></button>
+                    <button type="button" data-bs-target="#demo" data-bs-slide-to="1"></button>
+                    <button type="button" data-bs-target="#demo" data-bs-slide-to="2"></button>
+                    <button type="button" data-bs-target="#demo" data-bs-slide-to="3"></button>
+                    <button type="button" data-bs-target="#demo" data-bs-slide-to="4"></button>
+                    <button type="button" data-bs-target="#demo" data-bs-slide-to="5"></button>
+                    <button type="button" data-bs-target="#demo" data-bs-slide-to="6"></button>
+                    <button type="button" data-bs-target="#demo" data-bs-slide-to="7"></button>
+                  </div>
+                  
+                  <!-- The slideshow/carousel -->
+                  <div class="carousel-inner">
+                    <div class="carousel-item active">
+                      <img src="#APP_FILES#Oracle-Badge.jpg" alt="Oracle University Badge" class="d-block" style="width:100%">
+                    </div>
+                    <div class="carousel-item">
+                      <img src="#APP_FILES#Oracle-University_Certificate.JPG" alt="Oracle Apex Certified" class="d-block" style="width:100%">
+                    </div>
+                    <div class="carousel-item">
+                      <img src="#APP_FILES#Oracle-University_Certificate_DevOps.JPG" alt="Oracle Apex Certified" class="d-block" style="width:100%">
+                    </div>
+                    <div class="carousel-item">
+                      <img src="#APP_FILES#Ora-AI.jpg" alt="Oracle Generative AI Professional" class="d-block" style="width:100%">
+                    </div>
+                    <div class="carousel-item">
+                      <img src="#APP_FILES#Udemy-Apex-Javascript.jpg" alt="Udemy Apex Javascript" class="d-block" style="width:100%">
+                    </div>
+                    <div class="carousel-item">
+                      <img src="#APP_FILES#Udemy-Apex-Printing.jpg" alt="Udemy Apex Printing" class="d-block" style="width:100%">
+                    </div>
+                    <div class="carousel-item">
+                      <img src="	#APP_FILES#Udemy-Python_Bootcamp.jpg" alt="Udemy Python" class="d-block" style="width:100%">
+                    </div>
+                    <div class="carousel-item">
+                      <img src="#APP_FILES#Data science.JPG" alt="Oracle Data Sceience Professional" class="d-block" style="width:100%">
+                    </div>
+                  </div>
+                  
+                  <!-- Left and right controls/icons -->
+                  <button class="carousel-control-prev" type="button" data-bs-target="#demo" data-bs-slide="prev">
+                    <span class="carousel-control-prev-icon"></span>
+                  </button>
+                  <button class="carousel-control-next" type="button" data-bs-target="#demo" data-bs-slide="next">
+                    <span class="carousel-control-next-icon"></span>
+                  </button>
+                </div>
+                
+                </div>
+                </section><!--End Certification section-->
+                
+                
+                
+                <!-- ======= Contact Section ======= -->
+                    <section id="contact" class="contact">
+                      <div class="container">
+                
+                        <div class="section-title">
+                          <h2>Contact</h2>
+                          <p>Write me, call me or visit.</p>
+                        </div>
+                
+                        <div class="row" data-aos="fade-in">
+                
+                          <div class="col-lg-12 d-flex align-items-stretch">
+                            <div class="info">
+                              <div class="address">
+                                <!--<i class="bi bi-geo-alt"></i>-->
+                                <i class="fa fa-map-marker" aria-hidden="true"></i>
+                                <h4>Location:</h4>
+                                <p>P-15203 Wahid Center, Manawala, Faisalabad 38000</p>
+                              </div>
+                
+                              <div class="email">
+                                <!--<i class="bi bi-envelope"></i>-->
+                                <i class="fa fa-envelope" aria-hidden="true"></i>
+                                <h4>Email:</h4>
+                                <p>Kashifmalik.fsd@gmail.com</p>
+                              </div>
+                
+                              <div class="phone">
+                                <i class="fa-solid fa-mobile-screen-button"></i>
+                                <h4>Call:</h4>
+                                <p>+92 300 7844421</p>
+                              </div>    
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </section><!-- End Contact Section -->
+                
+                
+                
+                
+                  </main><!-- End #main -->
+                
+                  <!-- ======= Footer ======= -->
+                  <footer id="footer">
+                    <div class="container">
+                      <div class="copyright">
+                        &copy; Copyright <strong><span>Kashif Raza</span></strong>
+                      </div>
+                      <div class="credits">
+                        
+                        Designed by <!--<a href="https://bootstrapmade.com/">-->Kashif Raza</a>
+                        <p>Last Update : 28-NOV-2026</p>
+                      </div>
+                    </div>
+                  </footer><!-- End  Footer -->
+                
+                  <!--<a href="#" class="back-to-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>--->
+                
+                  <!-- Vendor JS Files -->
+                  <script src="#APP_FILES#purecounter_vanilla.js"></script>
+                  <script src="#APP_FILES#aos#MIN#.js"></script>
+                  <script src="#APP_FILES#bootstrap.bundle.min.js"></script>
+                  <script src="#APP_FILES#glightbox#MIN#.js"></script>
+                  <script src="#APP_FILES#isotope.pkgd.min.js"></script>
+                  <script src="#APP_FILES#swiper-bundle.min.js"></script>
+                  <script src="#APP_FILES#typed.umd.js"></script>
+                  <script src="#APP_FILES#noframework.waypoints.js"></script>
+                  <script src="#APP_FILES#validate.js"></script>
+                  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+                <!---CDN Link For Bootstrap %---->
+                <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+                  <!-- Template Main JS File -->
+                
+                <!--CDN For Bootstrap Carrocell Container.-->
+                <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+                  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+                
+                  <script src="#APP_FILES#main.js"></script>
+                     
+                
+                
+                
+                </body>
+                
+                </html>
+                ```
+        }
+        layout {
+            sequence: 10
+            slot: body
+        }
+        appearance {
+            template: @/blank-with-attributes-no-grid
+            templateOptions: #DEFAULT#
+        }
+    )
+
+    pageItem P1_USERNAME (
+        type: hidden
+        settings {
+            valueProtected: false
+        }
+        layout {
+            sequence: 20
+            slot: body
+        }
+    )
+
+    dynamicAction new (
+        name: New
+        execution {
+            sequence: 10
+        }
+        when {
+            event: ready
+        }
+
+        action getuserdata (
+            name: getUserData
+            action: executeJsCode
+            settings {
+                jsCode:
+                    ```javascript-browser
+                    // Call the function to get device info
+                    getUser();
+                    
+                    // DeviceInfo();
+                    
+                    const iosDeviceMapping = new Map([
+                        ["320x480", "iPhone 4S, 4, 3GS, 3G, 1st gen"],
+                        ["320x568", "iPhone 5, SE 1st Gen, 5C, 5S"],
+                        ["375x667", "iPhone SE 2nd Gen, 6, 6S, 7, 8"],
+                        ["375x812", "iPhone X, XS, 11 Pro, 12 Mini, 13 Mini"],
+                        ["390x844", "iPhone 13, 13 Pro, 12, 12 Pro"],
+                        ["414x736", "iPhone 8+"],
+                        ["414x896", "iPhone 11, XR, XS Max, 11 Pro Max"],
+                        ["428x926", "iPhone 13 Pro Max, 12 Pro Max"],
+                        ["476x847", "iPhone 7+, 6+, 6S+"],
+                        ["744x1133", "iPad Mini 6th Gen"],
+                        ["768x1024", "iPad Mini (5th Gen), iPad (1-6th Gen), iPad Pro (1st Gen 9.7), iPad Mini (1-4), iPad Air (1-2)"],
+                        ["810x1080", "iPad 7-9th Gen"],
+                        ["820x1180", "iPad Air (4th gen)"],
+                        ["834x1194", "iPad Pro (3-5th Gen 11)"],
+                        ["834x1112", "iPad Air (3rd gen), iPad Pro (2nd gen 10.5)"],
+                        ["1024x1366", "iPad Pro (1-5th Gen 12.9)"],
+                    ]);
+                    
+                    const screenResolution = `${window.screen.width}x${window.screen.height}`;
+                    const device = iosDeviceMapping.get(screenResolution) || "Unknown Device";
+                    
+                    console.log("Detected Device: ", device);
+                    
+                    const deviceName = navigator?.userAgentData?.platform || navigator?.platform;
+                    console.log(deviceName);
+                    
+                    
+                    ```
+            }
+            execution {
+                sequence: 10
+            }
+        )
+
+        action native-execute-plsql-code (
+            action: executeServerSideCode
+            settings {
+                plsqlCode:
+                    ```plsql
+                    DECLARE
+                        VAL VARCHAR2(256);
+                    BEGIN
+                        VAL := APEX_CUSTOM_AUTH.GET_USERNAME;
+                        dbms_output.put_line(val);
+                        :P1_USERNAME:=VAL;
+                    END;
+                    ```
+                itemsToReturn: P1_USERNAME
+                showProcessing: true
+            }
+            execution {
+                sequence: 20
+            }
+        )
+
+    )
+
+)
+
